@@ -2,7 +2,7 @@
 // that says "volume" counts the done warm-ups too. The saved `vol` never changes, so the switch
 // can go back and forth without touching history. Records and progression never read warm-ups.
 import { describe, expect, it } from 'vitest'
-import { workoutVolume, sessionVolume, lifetimeVolume, countsWarmups } from './history.js'
+import { workoutVolume, sessionVolume, lifetimeVolume, weekVolume, countsWarmups } from './history.js'
 import { totalsOf, reportData } from './report.js'
 import { exerciseHistory } from './exercise-history.js'
 import { insightsFor, sessionInsights } from './coach-insights.js'
@@ -51,6 +51,17 @@ describe('workoutVolume and the warm-up switch', () => {
     expect(lifetimeVolume(profile(true))).toBe(2000)
     expect(lifetimeVolume(profile(false, [session('2026-10-01'), { d: '2020-01-01', vol: 5000 }]))).toBe(5600)
     expect(lifetimeVolume({})).toBe(0)
+  })
+
+  it('adds up only the current calendar week, on the profile week start and counting rules', () => {
+    expect(weekVolume(profile(false), '2026-10-01')).toBe(600)
+    expect(weekVolume(profile(true), '2026-10-01')).toBe(1000)
+    // Monday start: Thu 1 and Sun 4 belong to the same week (28 Sep to 4 Oct).
+    const crossing = profile(false, [session('2026-10-01'), session('2026-10-04')])
+    expect(weekVolume(crossing, '2026-10-04')).toBe(1200)
+    // Sunday start: Sun 4 opens a new week, so Thursday's session is left out.
+    expect(weekVolume({ ...crossing, weekStart: 0 }, '2026-10-04')).toBe(600)
+    expect(weekVolume({}, '2026-10-01')).toBe(0)
   })
 })
 

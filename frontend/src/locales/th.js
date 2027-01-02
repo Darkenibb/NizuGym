@@ -171,6 +171,7 @@ export default {
   'Count body weight in bodyweight lifts': 'นับน้ำหนักตัวในท่าบอดี้เวท',
   'Pull-ups, dips and push-ups add your nearest weigh-in to their volume. Records stay as logged.': 'พูลอัพ ดิป และวิดพื้นจะบวกน้ำหนักตัวที่ชั่งใกล้วันนั้นที่สุดเข้าไปในปริมาณงาน สถิติสูงสุดยังเป็นตามที่บันทึก',
   'Lifted in total': 'ยกไปทั้งหมด',
+  'Lifted this week': 'Lifted this week',
   'PRs': 'สถิติใหม่',
   'New PR:': 'สถิติใหม่:',
   'Nice!': 'เยี่ยม!',
@@ -3663,5 +3664,18 @@ export default {
   "Your webhooks stop sending while Integrations is off. They stay set up.": "เว็บฮุกจะหยุดส่งระหว่างที่ \"การเชื่อมต่อ\" ปิดอยู่ แต่ยังตั้งค่าไว้เหมือนเดิม",
   "{0} of {1} modules on.": "เปิดอยู่ {0} จาก {1} โมดูล",
   "{0} stops syncing while Health is off. Nothing is disconnected, and it catches up once Health is back.": "{0} จะหยุดซิงก์ระหว่างที่ \"สุขภาพ\" ปิดอยู่ ไม่มีอะไรถูกตัดการเชื่อมต่อ และจะตามทันเมื่อเปิด \"สุขภาพ\" อีกครั้ง",
+  "Choose a photo to show on the home screen instead of the default image.": "Choose a photo to show on the home screen instead of the default image.",
+  "Choose Image from Gallery": "Choose Image from Gallery",
+  "Cover Photo": "Cover Photo",
+  "Cover photo updated!": "Cover photo updated!",
+  "Image removed! The default one is back.": "Image removed! The default one is back.",
+  "Remove Image": "Remove Image",
+  "Guild": "Guild",
+  "Profile photo": "Profile photo",
+  "Profile photo updated": "Profile photo updated",
+  "Could not use this image. Try another one.": "Could not use this image. Try another one.",
+  "Profile photo removed": "Profile photo removed",
+  "Shown in Settings and in the guild ranking.": "Shown in Settings and in the guild ranking.",
+  "Remove profile photo": "Remove profile photo"
 }
 

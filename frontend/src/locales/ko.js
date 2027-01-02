@@ -173,6 +173,7 @@ export default {
   'Count body weight in bodyweight lifts': '맨몸 운동에 체중 포함',
   'Pull-ups, dips and push-ups add your nearest weigh-in to their volume. Records stay as logged.': '턱걸이, 딥스, 푸시업 볼륨에 가장 가까운 체중 기록이 더해져요. 기록은 입력한 그대로예요.',
   'Lifted in total': '지금까지 든 총량',
+  'Lifted this week': 'Lifted this week',
   'PRs': '신기록',
   'New PR:': '신기록:',
   'Nice!': '좋아요!',
@@ -3652,5 +3653,18 @@ export default {
   "Your webhooks stop sending while Integrations is off. They stay set up.": "'연동'이 꺼져 있는 동안 웹훅이 전송되지 않아요. 설정은 그대로예요.",
   "{0} of {1} modules on.": "모듈 {1}개 중 {0}개 켜짐.",
   "{0} stops syncing while Health is off. Nothing is disconnected, and it catches up once Health is back.": "'건강'이 꺼져 있는 동안 {0} 동기화가 멈춰요. 연결은 끊기지 않고, '건강'을 다시 켜면 밀린 걸 따라잡아요.",
+  "Choose a photo to show on the home screen instead of the default image.": "Choose a photo to show on the home screen instead of the default image.",
+  "Choose Image from Gallery": "Choose Image from Gallery",
+  "Cover Photo": "Cover Photo",
+  "Cover photo updated!": "Cover photo updated!",
+  "Image removed! The default one is back.": "Image removed! The default one is back.",
+  "Remove Image": "Remove Image",
+  "Guild": "Guild",
+  "Profile photo": "Profile photo",
+  "Profile photo updated": "Profile photo updated",
+  "Could not use this image. Try another one.": "Could not use this image. Try another one.",
+  "Profile photo removed": "Profile photo removed",
+  "Shown in Settings and in the guild ranking.": "Shown in Settings and in the guild ranking.",
+  "Remove profile photo": "Remove profile photo"
 }
 

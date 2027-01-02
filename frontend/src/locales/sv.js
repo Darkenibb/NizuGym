@@ -180,6 +180,7 @@ export default {
   'Count body weight in bodyweight lifts': 'Räkna kroppsvikten i kroppsviktsövningar',
   'Pull-ups, dips and push-ups add your nearest weigh-in to their volume. Records stay as logged.': 'Chins, dips och armhävningar lägger till din närmaste vägning i volymen. Rekord står kvar som du loggade dem.',
   'Lifted in total': 'Lyft totalt',
+  'Lifted this week': 'Lifted this week',
   'PRs': 'Personbästan',
   'New PR:': 'Nytt personbästa:',
   'Nice!': 'Snyggt!',
@@ -3699,5 +3700,18 @@ export default {
   "Your webhooks stop sending while Integrations is off. They stay set up.": "Dina webhooks skickar inget medan ”Integrationer” är av. De förblir inställda.",
   "{0} of {1} modules on.": "{0} av {1} moduler på.",
   "{0} stops syncing while Health is off. Nothing is disconnected, and it catches up once Health is back.": "{0} slutar synka medan ”Hälsa” är av. Inget kopplas bort, och allt kommer ikapp när ”Hälsa” är tillbaka.",
+  "Choose a photo to show on the home screen instead of the default image.": "Choose a photo to show on the home screen instead of the default image.",
+  "Choose Image from Gallery": "Choose Image from Gallery",
+  "Cover Photo": "Cover Photo",
+  "Cover photo updated!": "Cover photo updated!",
+  "Image removed! The default one is back.": "Image removed! The default one is back.",
+  "Remove Image": "Remove Image",
+  "Guild": "Guild",
+  "Profile photo": "Profile photo",
+  "Profile photo updated": "Profile photo updated",
+  "Could not use this image. Try another one.": "Could not use this image. Try another one.",
+  "Profile photo removed": "Profile photo removed",
+  "Shown in Settings and in the guild ranking.": "Shown in Settings and in the guild ranking.",
+  "Remove profile photo": "Remove profile photo"
 }
 

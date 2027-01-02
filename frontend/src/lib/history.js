@@ -820,6 +820,15 @@ export function sessionVolume(w, S) {
 }
 // Everything ever lifted, the Stats tile (Discord): each session counted the way it shows.
 export const lifetimeVolume = S => (Array.isArray(S?.workouts) ? S.workouts : []).reduce((n, w) => n + sessionVolume(w, S), 0)
+// This calendar week's share of the same figure: same week start, counting rules and unit.
+export function weekVolume(S, today = todayISO()) {
+  const ws = weekStartOf(S)
+  const wk = weekKey(today, ws)
+  return (Array.isArray(S?.workouts) ? S.workouts : []).reduce((n, w) => {
+    const day = workoutDay(w)
+    return day && weekKey(day, ws) === wk ? n + sessionVolume(w, S) : n
+  }, 0)
+}
 // Finished sessions carry their canonical local calendar day in `d`. Keep it aligned with
 // History/calendar readers, and use the local start timestamp only for older records whose date
 // is missing or malformed. Invalid records stay out of the activity map.

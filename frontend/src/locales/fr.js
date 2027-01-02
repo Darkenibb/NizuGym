@@ -173,6 +173,7 @@ export default {
   'Count body weight in bodyweight lifts': 'Compter le poids du corps dans les exercices au poids du corps',
   'Pull-ups, dips and push-ups add your nearest weigh-in to their volume. Records stay as logged.': 'Tractions, dips et pompes ajoutent ta pesée la plus proche à leur volume. Les records restent tels que notés.',
   'Lifted in total': 'Soulevé au total',
+  'Lifted this week': 'Soulevé cette semaine',
   'PRs': 'Records',
   'New PR:': 'Nouveau record :',
   'Nice!': 'Bien joué !',
@@ -3652,5 +3653,18 @@ export default {
   "Your webhooks stop sending while Integrations is off. They stay set up.": "Tes webhooks n’envoient plus rien tant qu’« Intégrations » est désactivé. Ils restent configurés.",
   "{0} of {1} modules on.": "{0} modules actifs sur {1}.",
   "{0} stops syncing while Health is off. Nothing is disconnected, and it catches up once Health is back.": "{0} ne se synchronise plus tant que « Santé » est désactivé. Rien n’est déconnecté, et tout se rattrape dès que « Santé » revient.",
+  "Choose a photo to show on the home screen instead of the default image.": "Choose a photo to show on the home screen instead of the default image.",
+  "Choose Image from Gallery": "Choose Image from Gallery",
+  "Cover Photo": "Cover Photo",
+  "Cover photo updated!": "Cover photo updated!",
+  "Image removed! The default one is back.": "Image removed! The default one is back.",
+  "Remove Image": "Remove Image",
+  "Guild": "Guild",
+  "Profile photo": "Profile photo",
+  "Profile photo updated": "Profile photo updated",
+  "Could not use this image. Try another one.": "Could not use this image. Try another one.",
+  "Profile photo removed": "Profile photo removed",
+  "Shown in Settings and in the guild ranking.": "Shown in Settings and in the guild ranking.",
+  "Remove profile photo": "Remove profile photo"
 }
 

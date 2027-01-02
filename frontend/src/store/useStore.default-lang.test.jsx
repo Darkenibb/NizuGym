@@ -29,6 +29,16 @@ describe('instance default language', () => {
     expect(DEF.langAuto).toBeUndefined()
   })
 
+  it('a fresh copy starts in the phone language before any config arrives', () => {
+    nav(['pt-BR', 'pt', 'en-US'])
+    const S = freshState()
+    expect(S.lang).toBe('pt-BR')
+    useStore.setState({ S, config: null })
+    expect(shown()).toBe('pt-BR')
+    nav(['nl-NL', 'en-US'])
+    expect(freshState().lang).toBe('en')
+  })
+
   it('a fresh copy is shown in DEFAULT_LANG once the config is in, and its state is left alone', async () => {
     useStore.setState({ S: freshState() })
     expect(shown()).toBe('en')   // nothing to go on before the config

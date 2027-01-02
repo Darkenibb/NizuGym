@@ -204,6 +204,7 @@ export default {
   'Count body weight in bodyweight lifts': 'বডিওয়েট ব্যায়ামে শরীরের ওজন গুনুন',
   'Pull-ups, dips and push-ups add your nearest weigh-in to their volume. Records stay as logged.': 'পুল-আপ, ডিপ আর পুশ-আপের ভলিউমে আপনার সবচেয়ে কাছের ওজন যোগ হয়। রেকর্ড যেমন লগ করা তেমনই থাকে।',
   'Lifted in total': 'মোট তোলা',
+  'Lifted this week': 'Lifted this week',
   'PRs': 'রেকর্ড',
   'New PR:': 'নতুন রেকর্ড:',
   'Nice!': 'দারুণ!',
@@ -3731,5 +3732,18 @@ export default {
   "Your webhooks stop sending while Integrations is off. They stay set up.": "\"ইন্টিগ্রেশন\" বন্ধ থাকলে আপনার ওয়েবহুক কিছু পাঠায় না। সেগুলো সেট আপ করাই থাকে।",
   "{0} of {1} modules on.": "{1}টির মধ্যে {0}টি মডিউল চালু।",
   "{0} stops syncing while Health is off. Nothing is disconnected, and it catches up once Health is back.": "\"স্বাস্থ্য\" বন্ধ থাকলে {0} সিঙ্ক বন্ধ রাখে। কিছুই বিচ্ছিন্ন হয় না, আর \"স্বাস্থ্য\" ফিরলেই সব পুষিয়ে নেয়।",
+  "Choose a photo to show on the home screen instead of the default image.": "Choose a photo to show on the home screen instead of the default image.",
+  "Choose Image from Gallery": "Choose Image from Gallery",
+  "Cover Photo": "Cover Photo",
+  "Cover photo updated!": "Cover photo updated!",
+  "Image removed! The default one is back.": "Image removed! The default one is back.",
+  "Remove Image": "Remove Image",
+  "Guild": "Guild",
+  "Profile photo": "Profile photo",
+  "Profile photo updated": "Profile photo updated",
+  "Could not use this image. Try another one.": "Could not use this image. Try another one.",
+  "Profile photo removed": "Profile photo removed",
+  "Shown in Settings and in the guild ranking.": "Shown in Settings and in the guild ranking.",
+  "Remove profile photo": "Remove profile photo"
 }
 

@@ -24,6 +24,22 @@ export function syncFile(file) {
   try { fs.fsyncSync(fd); } finally { fs.closeSync(fd); }
 }
 
+/** Rename `tmp` over `file`. On Windows another process (an indexer, an antivirus) can briefly
+ *  hold the destination, and the rename fails with EPERM/EACCES/EBUSY; retry a few times before
+ *  falling back to removing the destination first. Every other error, and every other platform,
+ *  fails immediately. */
+export function replaceFile(tmp, file) {
+  const transient = e => process.platform === 'win32' && ['EPERM', 'EACCES', 'EBUSY'].includes(e.code);
+  for (let i = 0; i < 6; i++) {
+    try { fs.renameSync(tmp, file); return; } catch (e) {
+      if (!transient(e)) throw e;
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 10 * (i + 1));
+    }
+  }
+  try { fs.unlinkSync(file); } catch { /* absent */ }
+  fs.renameSync(tmp, file);
+}
+
 /** `content` at `file`, durably: temporary file, fsync, rename, fsync of the directory. */
 export function atomicWrite(file, content, mode) {
   const tmp = file + '.tmp';
@@ -33,6 +49,6 @@ export function atomicWrite(file, content, mode) {
     fs.fsyncSync(fd);
   } finally { fs.closeSync(fd); }
   if (mode != null) { try { fs.chmodSync(tmp, mode); } catch { /* a host filesystem that refuses chmod */ } }
-  fs.renameSync(tmp, file);
+  replaceFile(tmp, file);
   syncDir(path.dirname(file));
 }

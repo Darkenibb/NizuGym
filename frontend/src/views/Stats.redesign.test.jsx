@@ -71,7 +71,7 @@ describe('Stats redesign: Overview', () => {
     mount(Object.assign(clone(DEF), buildDemoState()))
     const overview = card('#stats-overview')
     const kpis = overview.querySelector('[data-tour="stats-tiles"]')
-    expect([...kpis.querySelectorAll('.tile .l')].map(l => l.textContent)).toEqual(['Workouts', 'This month', 'Weight 30d', 'Lifted in total'])
+    expect([...kpis.querySelectorAll('.tile .l')].map(l => l.textContent)).toEqual(['Workouts', 'This month', 'Weight 30d', 'Lifted this week', 'Lifted in total'])
     expect(host.textContent.match(/Week streak/g)).toHaveLength(1)
     expect(host.querySelectorAll('[data-streak-card]')).toHaveLength(1)
     const fold = overview.querySelector('[data-challenge-shelf] .card-fold')

@@ -24,6 +24,7 @@ import { POLICIES_FOR, POLICY_NAME, POLICY_DESC, profileRule } from '../lib/prog
 import BodyMap from '../components/BodyMap.jsx'
 import { loadOfRoutine, rankOf, MUSCLE_NAME } from '../lib/muscles.js'
 import { viewTarget, exUnitOf } from '../lib/ex-unit.js'
+import { heroImageFor, heroStyleFor } from '../lib/hero-cover.js'
 
 export const ROUTINE_LONG_PRESS_MS = 380
 export const ROUTINE_DRAG_SLOP = 8
@@ -444,7 +445,7 @@ export default function RoutineEdit() {
           if (routine) routine.image = base64String
         })
         
-        toast(t('Foto de capa atualizada!'))
+        toast(t('Cover photo updated!'))
       }
       img.src = event.target.result
     }
@@ -483,15 +484,19 @@ export default function RoutineEdit() {
 
     {/* --- INÍCIO DO CARD DE FOTO DE CAPA --- */}
     <div className="card" style={{ marginBottom: 16, padding: 16 }}>
-      <h2 style={{ fontSize: 16, marginBottom: 8 }}>{t('Foto de Capa')}</h2>
+      <h2 style={{ fontSize: 16, marginBottom: 8 }}>{t('Cover Photo')}</h2>
       <p className="small dim" style={{ marginBottom: 16 }}>
-        {t('Escolha uma foto para aparecer na tela inicial no lugar da imagem padrão.')}
+        {t('Choose a photo to show on the home screen instead of the default image.')}
       </p>
       
-      {r.image && (
-        <div style={{ 
-          marginBottom: 16, borderRadius: 'var(--r-sm)', overflow: 'hidden', height: 120, 
-          background: `url(${r.image}) center/cover`, border: '1px solid var(--sep)'
+      {(
+        <div className="hero-bg" style={{
+          position: 'relative', inset: 'auto',
+          marginBottom: 16, borderRadius: 'var(--r-sm)', overflow: 'hidden', height: 120,
+          backgroundImage: heroImageFor(r.name, r.image),
+          backgroundSize: 'cover',
+          backgroundPosition: heroStyleFor(r.name).backgroundPosition,
+          border: '1px solid var(--sep)'
         }} />
       )}
 
@@ -500,7 +505,7 @@ export default function RoutineEdit() {
           display: 'flex', cursor: 'pointer', justifyContent: 'center', alignItems: 'center', 
           gap: 8, border: '1px solid var(--sep)', background: 'var(--surface-2)' 
         }}>
-          <Icon name="image" /> {t('Escolher Imagem da Galeria')}
+          <Icon name="image" /> {t('Choose Image from Gallery')}
           <input type="file" accept="image/*" onChange={handleImageUpload} style={{ display: 'none' }} />
         </label>
         
@@ -510,9 +515,9 @@ export default function RoutineEdit() {
               const routine = s.routines.find(x => x.id === id)
               if (routine) delete routine.image
             })
-            toast(t('Imagem removida! A padrão voltou.'))
+            toast(t('Image removed! The default one is back.'))
           }}>
-            {t('Remover Imagem')}
+            {t('Remove Image')}
           </Button>
         )}
       </div>

@@ -73,7 +73,9 @@ export function planPacks({ qualities, srcFor, sizeOf, catalogue = EXDB, limit =
         ids = [...new Set([probe, ...ids.slice(0, limit)])].filter(Boolean)
       }
       const files = ids.map(id => {
-        const src = path.join(srcFor(px), `${id}.webp`)
+        // Keep the pack path POSIX-shaped: it is written into the pack's manifest and compared
+        // against the iPhone pack ids, both of which use '/', whatever the build machine.
+        const src = srcFor(px).replace(/\\/g, '/').replace(/\/+$/, '') + '/' + `${id}.webp`
         const bytes = sizeOf(src)
         if (bytes == null) throw new Error(`missing ${px} px drawing ${id} (${src})`)
         return { id, src, bytes }

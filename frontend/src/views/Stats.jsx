@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useStore } from '../store/useStore.js'
 import { dayPhotosOf } from '../lib/day-photos.js'
 import { EXIDX, matchExercise, betterWeight, isAssisted } from '../lib/exercises.js'
-import { lastBW, setLabel, modeOf, effortOf, entriesForExercise, metricEntriesForExercise, metricModeForEntry, bestWeightForEntry, completedRepsOf, workoutDay, workoutAt, lifetimeVolume } from '../lib/history.js'
+import { lastBW, setLabel, modeOf, effortOf, entriesForExercise, metricEntriesForExercise, metricModeForEntry, bestWeightForEntry, completedRepsOf, workoutDay, workoutAt, lifetimeVolume, weekVolume } from '../lib/history.js'
 import { fmtNum, fmtDate, fmtVol, fmtDur, todayISO, isoOf, weekKey, weekStartOf, weekDayOffset, exerciseNameText } from '../lib/format.js'
 import { entryTimes, exerciseTimeRows } from '../lib/exercise-time.js'
 import { speedUnitOf, speedLabel, toSpeed } from '../lib/speed.js'
@@ -491,16 +491,8 @@ export default function Stats() {
   const bwDelta30 = bw30.length > 1 ? bw30[bw30.length - 1].w - bw30[0].w : null
   const workouts = S.workouts
   const monthW = workouts.filter(w => workoutDay(w)?.slice(0, 7) === todayISO().slice(0, 7)).length
+  const weekly = weekVolume(S)
   const lifetime = lifetimeVolume(S)
-  
-  // --- NOVO CÁLCULO: LEVANTADO NA SEMANA ---
-  const ws = weekStartOf(S)
-  const todayDate = new Date()
-  const wkStart = new Date(todayDate)
-  wkStart.setDate(todayDate.getDate() - weekDayOffset(todayDate.getDay(), ws))
-  const wsISO = isoOf(wkStart)
-  const volSemana = workouts.filter(w => w.d >= wsISO).reduce((acc, w) => acc + (w.vol || w.volume || 0), 0)
-  // -----------------------------------------
 
   const streak = streakInfo(S)
 
@@ -745,21 +737,17 @@ export default function Stats() {
       <div className="tile"><div className="l">{t('This month')}</div><div className="v">{monthW}</div></div>
       {bodyOn && <div className="tile"><div className="l">{t('Weight 30d')}</div><div className="v" style={{ color: bwDelta30 === null ? 'inherit' : bwDeltaColor(bwDelta30, (lastBW(S) || {}).w || 0) }}>{bwDelta30 === null ? '–' : (bwDelta30 > 0 ? '+' : '') + fmtNum(bwDelta30) + ' ' + S.unit}</div></div>}
       
-      {/* PAINEL DUPLO DE VOLUME */}
-      {(lifetime > 0 || volSemana > 0) && (
-        <div className="tile wide" data-lifetime-volume style={{ display: 'flex', justifyContent: 'space-between', padding: '12px 16px' }}>
-          <SeasonDeco spot="stats-tile" />
-          <div style={{ flex: 1, textAlign: 'center' }}>
-            <div className="l">{t('Lifted this week')}</div>
-            <div className="v">{fmtVol(Math.round(volSemana), S.unit)}</div>
-          </div>
-          <div style={{ width: 1, background: 'var(--sep)' }}></div>
-          <div style={{ flex: 1, textAlign: 'center' }}>
-            <div className="l">{t('Lifted in total')}</div>
-            <div className="v">{fmtVol(Math.round(lifetime), S.unit)}</div>
-          </div>
+      {lifetime > 0 && <>
+        <div className="tile vol-week" data-weekly-volume>
+          <div className="l">{t('Lifted this week')}</div>
+          <div className="v">{fmtVol(Math.round(weekly), S.unit)}</div>
         </div>
-      )}
+        <div className="tile vol-total" data-lifetime-volume>
+          <SeasonDeco spot="stats-tile" />
+          <div className="l">{t('Lifted in total')}</div>
+          <div className="v">{fmtVol(Math.round(lifetime), S.unit)}</div>
+        </div>
+      </>}
     </div>
 
     {workouts.length > 0 && motivationOn && <StreakCard info={streak} />}

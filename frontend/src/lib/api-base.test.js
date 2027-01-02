@@ -242,7 +242,10 @@ describe('the redirects nginx sends', () => {
 // A BASE_PATH of "/gym/" or "gym" renders location prefixes nginx never matches: the container
 // came up and 404'd under the prefix, silently. The web image now refuses to start on one, from a
 // script nginx's entrypoint runs before it renders the template. Run here with sh, as it is there.
-describe('the web container refuses a BASE_PATH it cannot serve', () => {
+// The script runs under sh (the nginx image's entrypoint shell). Windows has no sh unless Git
+// Bash is on PATH, so skip there rather than fail on a missing interpreter.
+const HAS_SH = process.platform !== 'win32' || spawnSync('sh', ['-c', 'true']).status === 0
+describe.skipIf(!HAS_SH)('the web container refuses a BASE_PATH it cannot serve', () => {
   const WEB = join(dirname(fileURLToPath(import.meta.url)), '../../../web')
   const check = value => {
     const env = { PATH: process.env.PATH }

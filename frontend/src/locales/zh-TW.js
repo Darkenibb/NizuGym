@@ -169,6 +169,7 @@ export default {
   'Count body weight in bodyweight lifts': '自體重動作計入體重',
   'Pull-ups, dips and push-ups add your nearest weigh-in to their volume. Records stay as logged.': '引體向上、雙槓撐體和伏地挺身會把最接近的一次體重加進總訓練量。紀錄維持你記下的樣子。',
   'Lifted in total': '累計舉起',
+  'Lifted this week': 'Lifted this week',
   'PRs': '個人紀錄',
   'New PR:': '突破個人紀錄：',
   'Nice!': '太棒了！',
@@ -3645,5 +3646,18 @@ export default {
   "Your webhooks stop sending while Integrations is off. They stay set up.": "「整合」關閉期間，你的 Webhook 不會傳送。設定仍會保留。",
   "{0} of {1} modules on.": "已開啟 {0}/{1} 個模組。",
   "{0} stops syncing while Health is off. Nothing is disconnected, and it catches up once Health is back.": "「健康」關閉期間，{0} 會停止同步。不會中斷任何連線，「健康」重新開啟後會自動補上。",
+  "Choose a photo to show on the home screen instead of the default image.": "Choose a photo to show on the home screen instead of the default image.",
+  "Choose Image from Gallery": "Choose Image from Gallery",
+  "Cover Photo": "Cover Photo",
+  "Cover photo updated!": "Cover photo updated!",
+  "Image removed! The default one is back.": "Image removed! The default one is back.",
+  "Remove Image": "Remove Image",
+  "Guild": "Guild",
+  "Profile photo": "Profile photo",
+  "Profile photo updated": "Profile photo updated",
+  "Could not use this image. Try another one.": "Could not use this image. Try another one.",
+  "Profile photo removed": "Profile photo removed",
+  "Shown in Settings and in the guild ranking.": "Shown in Settings and in the guild ranking.",
+  "Remove profile photo": "Remove profile photo"
 }
 

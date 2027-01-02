@@ -171,6 +171,7 @@ export default {
   'Count body weight in bodyweight lifts': 'Testsúly beszámítása a saját testsúlyos gyakorlatokba',
   'Pull-ups, dips and push-ups add your nearest weigh-in to their volume. Records stay as logged.': 'A húzódzkodás, tolódzkodás és fekvőtámasz volumenébe bekerül a legközelebbi mérésed. A rekordok maradnak, ahogy rögzítetted.',
   'Lifted in total': 'Összesen megmozgatva',
+  'Lifted this week': 'Lifted this week',
   'PRs': 'Rekordok',
   'New PR:': 'Új rekord:',
   'Nice!': 'Szuper!',
@@ -3655,5 +3656,18 @@ export default {
   "Your webhooks stop sending while Integrations is off. They stay set up.": "Amíg az „Integrációk” ki vannak kapcsolva, a webhookjaid nem küldenek semmit. Beállítva maradnak.",
   "{0} of {1} modules on.": "{1} modulból {0} bekapcsolva.",
   "{0} stops syncing while Health is off. Nothing is disconnected, and it catches up once Health is back.": "Amíg az „Egészség” ki van kapcsolva, a(z) {0} nem szinkronizál. A kapcsolat megmarad, és mindent bepótol, amint az „Egészség” újra be van kapcsolva.",
+  "Choose a photo to show on the home screen instead of the default image.": "Choose a photo to show on the home screen instead of the default image.",
+  "Choose Image from Gallery": "Choose Image from Gallery",
+  "Cover Photo": "Cover Photo",
+  "Cover photo updated!": "Cover photo updated!",
+  "Image removed! The default one is back.": "Image removed! The default one is back.",
+  "Remove Image": "Remove Image",
+  "Guild": "Guild",
+  "Profile photo": "Profile photo",
+  "Profile photo updated": "Profile photo updated",
+  "Could not use this image. Try another one.": "Could not use this image. Try another one.",
+  "Profile photo removed": "Profile photo removed",
+  "Shown in Settings and in the guild ranking.": "Shown in Settings and in the guild ranking.",
+  "Remove profile photo": "Remove profile photo"
 }
 

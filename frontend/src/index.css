@@ -2890,6 +2890,10 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .sp-search{margin-bottom:18px}
 /* the account card on top of the root: a big round avatar, the name, one line under it */
 .lrow.sp-acct{padding-block:12px;gap:14px}
+/* A round profile photo: the chosen image fills the circle, otherwise the initial/person icon. */
+.pavatar{border-radius:50%;overflow:hidden;flex:none;display:grid;place-items:center;font-weight:700;
+  background:linear-gradient(160deg,var(--surface-3),var(--surface-2));color:var(--label-2);line-height:1}
+.pavatar img{width:100%;height:100%;object-fit:cover;display:block}
 .sp-avatar{width:56px;height:56px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:30px;
   background:linear-gradient(160deg,var(--surface-3),var(--surface-2));color:var(--label-2)}
 .sp-acct .lrow-t{font-size:19px;font-weight:600}
@@ -3223,13 +3227,15 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 
 /* ------------------------------------------------------ stats redesign -- */
 /* The headline numbers as one divided card (app screens: KPIs are type, not tiles): three across,
-   the lifetime total under them at full width. */
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:12px;background:var(--surface);border-radius:var(--r-card)}
+   the week's volume and the lifetime total side by side under them. */
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-bottom:12px;background:var(--surface);border-radius:var(--r-card)}
 /* Two across when the Body module is off (Settings → Modules): no Weight 30d, no empty third. */
-.kpis.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.kpis .tile{background:none;border-radius:0;padding:12px 14px;min-width:0;position:relative}
+.kpis.two{grid-template-columns:repeat(4,minmax(0,1fr))}
+.kpis .tile{grid-column:span 2;background:none;border-radius:0;padding:12px 14px;min-width:0;position:relative}
 .kpis .tile+.tile{border-inline-start:var(--hair) solid var(--sep)}
-.kpis .tile.wide{grid-column:1 / -1;border-inline-start:0;border-top:var(--hair) solid var(--sep)}
+.kpis .tile.vol-week,.kpis .tile.vol-total{grid-column:span 3;border-top:var(--hair) solid var(--sep)}
+.kpis.two .tile.vol-week,.kpis.two .tile.vol-total{grid-column:span 2}
+.kpis .tile.vol-week{border-inline-start:0}
 .kpis .tile .l{font-size:var(--fs-footnote);line-height:var(--lh-small);color:var(--label-2);overflow-wrap:break-word}
 .kpis .tile .v{font-size:var(--fs-title2);margin-top:2px;overflow-wrap:anywhere}
 /* A card folded to one line (Challenges on Stats): the whole line is the button, 44px or more. */
@@ -3277,14 +3283,22 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 /* CUSTOMIZAÇÃO NIZUGYM: Linha Divisória Neon                                 */
 /* ========================================================================== */
 
+.hdr {
+  position: relative;
+}
+
 .linha-divisoria-svg {
-  position: absolute;
+  /* The seasonal header rule sets every direct child except its lights to position:relative;
+     keep the divider out of the flex row so it never pushes the title and gear aside. */
+  position: absolute !important;
   bottom: -20px; /* Alterado de -8px para -20px para descer a linha */
   left: 0;
   width: 100%;
   height: 40px;
   pointer-events: none;
-  z-index: 0;
+  z-index: 0 !important;
+  overflow: visible;
+  filter: drop-shadow(0 0 5px rgba(0, 170, 255, 0.7));
 }
 
 .hdr > div, 
@@ -3409,6 +3423,21 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .hero-workout-card:active .hero-btn {
   background: rgba(0, 212, 255, 0.15);
   transform: scale(0.98);
+}
+
+/* The Home hero card is also the today row (tests and app deep links use .today-row). */
+.hero-workout-card.today-row{
+  display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;gap:0;
+  padding:0;margin-top:16px;border-radius:var(--r-lg);background:var(--surface-2);text-align:start;
+}
+.hero-workout-card .hero-header .ttl{
+  display:block;overflow:visible;margin:0;font-size:inherit;font-weight:inherit;line-height:inherit;
+  text-transform:none;
+}
+.hero-workout-card .ss{color:rgba(255,255,255,.75);margin-top:0}
+.hero-workout-card .hero-btn .tag{
+  background:transparent;color:inherit;padding:0;border-radius:0;gap:0;
+  font-size:inherit;font-weight:inherit;text-transform:none;
 }
 
 /* Se o treino já acabou, o botão fica verde */

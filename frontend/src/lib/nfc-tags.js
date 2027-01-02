@@ -61,11 +61,11 @@ export function parseTagUrl(raw) {
   const proto = u.protocol.toLowerCase()
   if (proto === 'https:' || proto === 'http:') {
     const host = u.hostname.toLowerCase().replace(/^www\./, '')
-    if (host !== TAG_HOST) return null
+    if (host !== TAG_HOST.toLowerCase()) return null
     if (u.pathname.replace(/\.html$/, '').replace(/\/+$/, '') !== TAG_PATH) return null
     return fromQuery(u.searchParams)
   }
-  if (proto !== SCHEME + ':') return null
+  if (proto !== SCHEME.toLowerCase() + ':') return null
   // NizuGym://nfc?…, NizuGym://checkin?start=1, NizuGym://start, NizuGym://exercise/<id>
   const host = (u.hostname || '').toLowerCase()
   const rest = u.pathname.replace(/^\/+/, '').replace(/\/+$/, '')

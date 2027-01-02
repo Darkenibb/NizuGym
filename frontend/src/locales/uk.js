@@ -155,6 +155,7 @@ export default {
   'Count body weight in bodyweight lifts': 'Враховувати вагу тіла у вправах з власною вагою',
   'Pull-ups, dips and push-ups add your nearest weigh-in to their volume. Records stay as logged.': 'Підтягування, віджимання на брусах і від підлоги додають до обсягу твоє найближче зважування. Рекорди лишаються як записано.',
   'Lifted in total': 'Піднято загалом',
+  'Lifted this week': 'Lifted this week',
   'PRs': 'Рекорди',
   'New PR:': 'Новий рекорд:',
   'Nice!': 'Чудово!',
@@ -3649,5 +3650,18 @@ export default {
   "Your webhooks stop sending while Integrations is off. They stay set up.": "Поки «Інтеграції» вимкнено, твої вебхуки нічого не надсилають. Вони лишаються налаштованими.",
   "{0} of {1} modules on.": "Увімкнено модулів: {0} з {1}.",
   "{0} stops syncing while Health is off. Nothing is disconnected, and it catches up once Health is back.": "Поки «Здоров'я» вимкнено, {0} не синхронізується. Нічого не від’єднується, і все наздожене, щойно «Здоров'я» повернеться.",
+  "Choose a photo to show on the home screen instead of the default image.": "Choose a photo to show on the home screen instead of the default image.",
+  "Choose Image from Gallery": "Choose Image from Gallery",
+  "Cover Photo": "Cover Photo",
+  "Cover photo updated!": "Cover photo updated!",
+  "Image removed! The default one is back.": "Image removed! The default one is back.",
+  "Remove Image": "Remove Image",
+  "Guild": "Guild",
+  "Profile photo": "Profile photo",
+  "Profile photo updated": "Profile photo updated",
+  "Could not use this image. Try another one.": "Could not use this image. Try another one.",
+  "Profile photo removed": "Profile photo removed",
+  "Shown in Settings and in the guild ranking.": "Shown in Settings and in the guild ranking.",
+  "Remove profile photo": "Remove profile photo"
 }
 

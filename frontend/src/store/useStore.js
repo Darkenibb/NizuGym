@@ -5,7 +5,7 @@ import { t } from '../lib/i18n.js'
 import { registerCustom, healCustomEx } from '../lib/exercises.js'
 import { syncGymInventory } from '../lib/gym-inventory.js'
 import { DEMO, DEMO_SEEDED } from '../lib/demo.js'
-import { rememberDefaultLang } from '../lib/default-lang.js'
+import { rememberDefaultLang, matchLocale } from '../lib/default-lang.js'
 import { guestAllowed } from '../lib/guest.js'
 import { stateJson } from '../lib/state-json.js'
 import { MOBILE, initReminderSync, nativeLoad, nativeSave, onAppActive, readJsonFile, syncReminder, writeAutoBackup, writeJsonFile } from '../lib/mobile.js'
@@ -25,7 +25,6 @@ import { loadRemote, chooseLocal, forgetRemote, connect, normalizeServerUrl, ren
 import { loadCfAccess } from '../lib/cf-access.js'
 import { loadCoachDevice, saveCoachDevice, coachDeviceSettings } from '../lib/coach-device.js'
 import { initCoachSchedule } from '../lib/coach-schedule.js'
-import { RTL_LANGS } from '../lib/i18n-core.js'
 import { DEFAULT_TEMPLATE_ID } from '../lib/structuralBalanceTemplates.js'
 
 import { WC_DEFAULT } from '../lib/workout-controls.js'
@@ -91,6 +90,9 @@ const gainedWorkoutMedia = (prev, next) => {
 export const DEF = {
   unit: 'kg', restSec: 90, restPauseSec: 15, sound: true, soundOnSilent: false, vibrateOnSilent: false, timerFlash: false, timedSetOvertime: false, keepAwake: true, lang: 'en',
   theme: 'dark', accent: 'lime', body: 'male', targetW: null,
+  // Small square JPEG data URL (lib/profile-avatar.js). Synced like any setting and copied to
+  // the guild member row, so the ranking shows the face instead of an initial.
+  avatar: null,
   // The weekly-rate corridor on the body-weight card (#759, lib/bodyweight.js rateCorridor).
   rateGoal: null,
   bodyweight: [], routines: [], week: {}, dayPlan: {},
@@ -311,14 +313,18 @@ export function draftOf(prev) {
   }
 }
 
-// First run on a device whose language renders right-to-left starts in that language
-// rather than English; the boot script in index.html mirrors this check for the
-// pre-paint direction. The choice is persisted like any other setting once the user
-// picks a language.
+// First run starts in the device's own language when the app speaks it (pt-BR on a Brazilian
+// phone, de on a German one...), not English; an unsupported language falls back to English.
+// The first entry of navigator.languages that has a pack wins, so 'pt-BR' is not flattened to
+// 'pt'. The boot script in index.html mirrors the right-to-left direction for the pre-paint
+// start. A language picked in Settings is stored as a choice and overrides this afterwards.
 const detectedLang = () => {
   try {
-    const base = (navigator.language || '').toLowerCase().split('-')[0]
-    if (RTL_LANGS.has(base)) return base
+    const list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language]
+    for (const tag of list) {
+      const match = matchLocale(tag)
+      if (match) return match
+    }
   } catch (e) { /* ignore */ }
   return 'en'
 }
@@ -2073,6 +2079,10 @@ export const useStore = create((set, get) => {
           finishBoot()
           return
         }
+        // A standalone phone has no instance DEFAULT_LANG, and a remembered one may belong to
+        // a server it was once paired with. Clearing it lets a marked copy follow the phone's
+        // own language through effectiveLang instead of sticking to the stored placeholder.
+        rememberDefaultLang({})
         const saved = await nativeLoad()
         const S = get().S
         if (saved && (!hasData(S) || (saved._ts || 0) >= (S._ts || 0))) {
@@ -2099,6 +2109,8 @@ export const useStore = create((set, get) => {
       }
       // Demo build (GitHub Pages): no backend at all — seed once, stay in guest mode.
       if (DEMO) {
+        // No instance default either: an unpicked copy follows the browser's language.
+        rememberDefaultLang({})
         if (!localStorage.getItem(DEMO_SEEDED)) {
           localStorage.setItem(DEMO_SEEDED, '1')
           await get().resetDemo()
